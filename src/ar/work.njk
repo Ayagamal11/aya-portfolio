@@ -1,0 +1,19 @@
+---
+pagination:
+  data: collections.projects
+  size: 1
+  alias: p
+permalink: "/ar/work/{{ p.page.fileSlug }}/"
+layout: base.njk
+lang: ar
+pageType: project
+headerClass: header-dark
+ogType: article
+eleventyExcludeFromCollections: true
+---
+{%- set P = p.data -%}
+{%- set isAr = true -%}
+{%- set selfUrl = page.url -%}
+{%- set nextItem = collections.projects | nextOf(p.url) -%}
+{%- set nextUrl = "/ar/work/" + nextItem.page.fileSlug + "/" -%}
+{%- include "project-body.njk" -%}

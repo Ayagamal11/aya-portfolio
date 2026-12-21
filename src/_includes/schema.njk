@@ -1,0 +1,99 @@
+{%- set S = site.url -%}
+{%- set isAr = (lang == "ar") -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": {{ (S + "/#person") | json | safe }},
+      "name": {{ site.name | json | safe }},
+      "alternateName": {{ site.nameAr | json | safe }},
+      "jobTitle": {{ site.jobTitle | json | safe }},
+      "description": {{ site.description | json | safe }},
+      "url": {{ (S + "/") | json | safe }},
+      "image": {{ (S + "/assets/og/aya-gamal-portrait.jpg") | json | safe }},
+      "email": {{ ("mailto:" + site.email) | json | safe }},
+      "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" },
+      "worksFor": { "@type": "Organization", "name": {{ site.employer | json | safe }}, "url": {{ site.employerUrl | json | safe }} },
+      "alumniOf": [{ "@type": "CollegeOrUniversity", "name": "Cairo University" }],
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": {{ site.jobTitle | json | safe }},
+        "occupationLocation": { "@type": "City", "name": "Cairo" },
+        "skills": {{ site.skills | join(", ") | json | safe }}
+      },
+      "knowsAbout": {{ site.skills | json | safe }},
+      "knowsLanguage": ["ar", "en"],
+      "sameAs": {{ site.social | truthyValues | json | safe }}
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ (S + "/#website") | json | safe }},
+      "url": {{ (S + "/") | json | safe }},
+      "name": {{ (site.name + " — " + site.jobTitle) | json | safe }},
+      "inLanguage": ["en", "ar"],
+      "publisher": { "@id": {{ (S + "/#person") | json | safe }} },
+      "author": { "@id": {{ (S + "/#person") | json | safe }} }
+    }
+    {%- if pageType == "home" %},
+    {
+      "@type": "ProfilePage",
+      "@id": {{ (S + page.url + "#page") | json | safe }},
+      "url": {{ (S + page.url) | json | safe }},
+      "name": {{ title | json | safe }},
+      "inLanguage": {{ ("ar" if isAr else "en") | json | safe }},
+      "isPartOf": { "@id": {{ (S + "/#website") | json | safe }} },
+      "mainEntity": { "@id": {{ (S + "/#person") | json | safe }} },
+      "dateModified": {{ build.date | json | safe }}
+    },
+    {
+      "@type": "ItemList",
+      "name": {{ ("أعمال آية جمال" if isAr else "Selected work by Aya Gamal") | json | safe }},
+      "itemListElement": [
+        {%- for p in collections.projects %}
+        { "@type": "ListItem", "position": {{ loop.index }}, "url": {{ (S + p.url) | json | safe }}, "name": {{ p.data.title | json | safe }} }{{ "," if not loop.last }}
+        {%- endfor %}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": {{ ("ar" if isAr else "en") | json | safe }},
+      "mainEntity": [
+        {%- set F = faq.ar if isAr else faq.en %}
+        {%- for f in F %}
+        { "@type": "Question", "name": {{ f.q | json | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | json | safe }} } }{{ "," if not loop.last }}
+        {%- endfor %}
+      ]
+    }
+    {%- endif %}
+    {%- if pageType == "project" %},
+    {
+      "@type": "CreativeWork",
+      "@id": {{ (S + page.url + "#work") | json | safe }},
+      "name": {{ title | json | safe }},
+      "headline": {{ (title + " — " + type) | json | safe }},
+      "description": {{ description | json | safe }},
+      "url": {{ (S + page.url) | json | safe }},
+      "image": "{% imageUrl cover, site.url %}",
+      "dateCreated": {{ (projDate or page.date) | isoDate | json | safe }},
+      "creator": { "@id": {{ (S + "/#person") | json | safe }} },
+      "author": { "@id": {{ (S + "/#person") | json | safe }} },
+      "genre": {{ type | json | safe }},
+      "keywords": {{ (categories | join(", ") + ", " + tools) | json | safe }},
+      "inLanguage": {{ ("ar" if isAr else "en") | json | safe }}
+      {%- if live_url %},
+      "sameAs": {{ live_url | json | safe }}{% endif %}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ ("الرئيسية" if isAr else "Home") | json | safe }}, "item": {{ (S + ("/ar/" if isAr else "/")) | json | safe }} },
+        { "@type": "ListItem", "position": 2, "name": {{ ("أعمالي" if isAr else "Work") | json | safe }}, "item": {{ (S + ("/ar/#work" if isAr else "/#work")) | json | safe }} },
+        { "@type": "ListItem", "position": 3, "name": {{ title | json | safe }}, "item": {{ (S + page.url) | json | safe }} }
+      ]
+    }
+    {%- endif %}
+  ]
+}
+</script>

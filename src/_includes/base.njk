@@ -1,0 +1,126 @@
+{%- set isAr = (lang == "ar") -%}
+{%- if pageType == "project" -%}
+{%- if isAr -%}
+{%- set pageTitle = title + " — " + type + " | " + site.nameAr -%}
+{%- set pageDesc = description + " دراسة حالة من آية جمال، مصممة ملتيميديا في القاهرة." -%}
+{%- else -%}
+{%- set pageTitle = seo_title or (title + " — " + type + " | " + site.name) -%}
+{%- set pageDesc = (description | replace(" by me", " by Aya Gamal")) + " Case study by Aya Gamal, multimedia designer in Cairo." -%}
+{%- endif -%}
+{%- else -%}
+{%- set pageTitle = title if title else (site.name + " — " + site.tagline) -%}
+{%- set pageDesc = description if description else (site.descriptionAr if isAr else site.description) -%}
+{%- endif -%}
+{%- set canonical = page.url | abs(site.url) -%}
+<!doctype html>
+<html lang="{{ 'ar' if isAr else 'en' }}" dir="{{ 'rtl' if isAr else 'ltr' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDesc | plain }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta name="robots" content="{{ 'noindex, follow' if noindex else 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}">
+<meta name="author" content="{{ site.name }}">
+{%- if alternates %}
+{%- for a in alternates %}
+<link rel="alternate" hreflang="{{ a.lang }}" href="{{ a.url | abs(site.url) }}">
+{%- endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ (alternates | altUrl('en', '/')) | abs(site.url) }}">
+{%- endif %}
+{%- if site.googleVerification %}<meta name="google-site-verification" content="{{ site.googleVerification }}">{% endif %}
+{%- if site.bingVerification %}<meta name="msvalidate.01" content="{{ site.bingVerification }}">{% endif %}
+
+<meta property="og:type" content="{{ ogType or 'website' }}">
+<meta property="og:site_name" content="{{ site.name }} — {{ site.jobTitle }}">
+<meta property="og:title" content="{{ pageTitle }}">
+<meta property="og:description" content="{{ pageDesc | plain }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:locale" content="{{ 'ar_EG' if isAr else 'en_US' }}">
+{%- if cover %}
+<meta property="og:image" content="{% imageUrl cover, site.url %}">
+{%- else %}
+<meta property="og:image" content="{{ site.url }}/assets/og/aya-gamal-og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+{%- endif %}
+<meta property="og:image:alt" content="{{ pageTitle }}">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#F5F1EB">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary">
+
+{%- if isAr %}
+<link rel="preload" href="/assets/fonts/plex-arabic-regular.woff2" as="font" type="font/woff2" crossorigin>
+{%- else %}
+<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+{%- endif %}
+<link rel="stylesheet" href="/assets/css/style.css?v=1">
+
+{% include "schema.njk" %}
+</head>
+<body class="{{ bodyClass or '' }}">
+<a class="skip" href="#main">{{ 'تخطَّ إلى المحتوى' if isAr else 'Skip to content' }}</a>
+
+<header class="site-header {{ headerClass or '' }}">
+  <nav class="wrap nav" aria-label="{{ 'القائمة الرئيسية' if isAr else 'Main' }}">
+    <a class="brand" href="{{ '/ar/' if isAr else '/' }}" aria-label="{{ site.name }} — {{ 'الرئيسية' if isAr else 'home' }}">
+      <span class="mono" aria-hidden="true">A<i></i>G</span><span class="brand-name" dir="ltr">AYA GAMAL</span>
+    </a>
+    <div class="nav-links">
+      {%- if isAr %}
+      <a class="nl" href="/ar/#work">أعمالي</a>
+      <a class="nl" href="/ar/#services">الخدمات</a>
+      <a class="nl" href="/ar/#about">عنّي</a>
+      <a href="{{ alternates | altUrl('en', '/') }}" lang="en" hreflang="en">English</a>
+      <a class="btn btn-dark" href="/ar/#contact">تواصل معي</a>
+      {%- else %}
+      <a class="nl" href="/#work">Work</a>
+      <a class="nl" href="/#services">Services</a>
+      <a class="nl" href="/#about">About</a>
+      <a href="{{ alternates | altUrl('ar', '/ar/') }}" lang="ar" hreflang="ar" class="ar-link">العربية</a>
+      <a class="btn btn-dark" href="/#contact">Let's talk</a>
+      {%- endif %}
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+{{ content | safe }}
+</main>
+
+<footer id="contact" class="contact">
+  <div class="wrap">
+    {%- if isAr %}
+    <p class="eyebrow rv">تواصل</p>
+    <h2 class="display rv">تحتاج موقعًا أو محتوى أو مصممة في فريقك؟ <em>لنتحدّث.</em></h2>
+    <p class="avail rv"><span class="dot" aria-hidden="true"></span>{{ site.availabilityAr }}</p>
+    {%- else %}
+    <p class="eyebrow rv">Contact</p>
+    <h2 class="display rv">Need a website, content, or a designer on your team? <em>Let's talk.</em></h2>
+    <p class="avail rv"><span class="dot" aria-hidden="true"></span>{{ site.availability }}</p>
+    {%- endif %}
+    <div class="cta-row rv">
+      <a class="btn btn-dark" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a class="btn btn-line" href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-line" href="{{ site.cv }}" download>{{ 'حمّل السيرة الذاتية' if isAr else 'Download CV' }}</a>
+    </div>
+    <div class="foot">
+      <span>© {{ build.year }} {{ site.nameAr if isAr else site.name }} · {{ 'القاهرة، مصر' if isAr else 'Cairo, Egypt' }}</span>
+      <span class="foot-links">
+        {%- if site.social.linkedin %}<a href="{{ site.social.linkedin }}" target="_blank" rel="me noopener">LinkedIn ↗</a>{% endif %}
+        {%- if site.social.behance %}<a href="{{ site.social.behance }}" target="_blank" rel="me noopener">Behance ↗</a>{% endif %}
+        {%- if site.social.instagram %}<a href="{{ site.social.instagram }}" target="_blank" rel="me noopener">Instagram ↗</a>{% endif %}
+        {%- if site.social.facebook %}<a href="{{ site.social.facebook }}" target="_blank" rel="me noopener">Facebook ↗</a>{% endif %}
+        <a href="#main">{{ 'لأعلى ↑' if isAr else 'Back to top ↑' }}</a>
+      </span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js?v=1" defer></script>
+</body>
+</html>

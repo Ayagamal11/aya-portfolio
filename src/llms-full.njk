@@ -1,0 +1,45 @@
+---
+permalink: /llms-full.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.name }} — full profile
+
+{{ site.description }}
+
+## Experience
+{%- for e in site.experience %}
+- {{ e.role }}, {{ e.org }} ({{ e.years }})
+{%- endfor %}
+
+## Education
+{%- for e in site.education %}
+- {{ e.name }}{% if e.org %}, {{ e.org }}{% endif %} ({{ e.year }})
+{%- endfor %}
+
+## Services
+- Website design & build: WordPress and Elementor websites in Arabic and English, from design to launch and maintenance.
+- AI visuals & video: images and short videos made with AI tools, refined to match a brand.
+- Video shooting & editing: reels and campaign videos.
+- Social media management: page management, posts, captions and content writing.
+
+## Projects
+{%- for p in collections.projects %}
+
+### {{ p.data.title }} — {{ p.data.type }} ({{ p.data.year }})
+URL: {{ site.url }}{{ p.url }}{% if p.data.live_url %}
+Live: {{ p.data.live_url }}{% endif %}
+Role: {{ p.data.role }}
+Tools: {{ p.data.tools }}
+{{ p.data.description | replace(" by me", " by Aya Gamal") }}
+{% if p.data.challenge %}Challenge: {{ p.data.challenge }}
+{% endif %}{% if p.data.what_i_did %}What she did: {{ p.data.what_i_did }}
+{% endif %}{% if p.data.result %}Result: {{ p.data.result }}{% endif %}
+{%- endfor %}
+
+## FAQ
+{%- for f in faq.en %}
+Q: {{ f.q }}
+A: {{ f.a }}
+{% endfor %}
+## Contact
+Email: {{ site.email }} · WhatsApp: +{{ site.whatsapp }}{% if site.social.linkedin %} · LinkedIn: {{ site.social.linkedin }}{% endif %}

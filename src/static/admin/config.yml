@@ -1,0 +1,168 @@
+# Control panel for Aya Gamal's portfolio (Decap CMS)
+# GitHub repository that stores the site content.
+backend:
+  name: github
+  repo: Ayagamal11/aya-portfolio
+  branch: main
+  commit_messages:
+    create: "Add project: {{slug}}"
+    update: "Update {{collection}}: {{slug}}"
+
+site_url: https://ayagamal.netlify.app
+display_url: https://ayagamal.netlify.app
+logo_url: /icon-192.png
+locale: en
+
+media_folder: "src/assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: projects
+    label: "Projects"
+    label_singular: "Project"
+    description: "Every project gets an English page (/work/...) and an Arabic page (/ar/work/...). Empty Arabic fields fall back to English."
+    folder: "src/projects"
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    sortable_fields: ["order", "title", "date"]
+    summary: "{{order}} · {{title}} — {{type}}"
+    fields:
+      - { label: "Title", name: title, widget: string, hint: "Example: Schaduf Green Solutions" }
+      - { label: "Title (Arabic)", name: title_ar, widget: string, required: false }
+      - { label: "Order on home page", name: order, widget: number, value_type: int, default: 10, hint: "1 = first" }
+      - { label: "Date", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Project type", name: type, widget: string, hint: "Example: Website design & build" }
+      - { label: "Year(s)", name: year, widget: string, hint: "Example: 2025–2026" }
+      - label: "Categories (for the filter buttons)"
+        name: categories
+        widget: select
+        multiple: true
+        options:
+          - { label: "Websites", value: websites }
+          - { label: "Social media", value: social }
+          - { label: "Video", value: video }
+          - { label: "AI content", value: ai }
+          - { label: "Creative", value: creative }
+      - { label: "Small tag on the card", name: tag, widget: string, hint: "Example: Website · AI" }
+      - { label: "Card text (one line)", name: summary, widget: string }
+      - { label: "Card text (Arabic)", name: summary_ar, widget: string, required: false }
+      - { label: "Tagline", name: tagline, widget: string, required: false }
+      - { label: "Intro sentence (also used by Google)", name: description, widget: text, hint: "One or two sentences, about 150 characters." }
+      - { label: "Cover image (4:5, at least 800×1000)", name: cover, widget: image }
+      - { label: "Cover description (alt text)", name: cover_alt, widget: string }
+      - { label: "Show as a wide card", name: wide, widget: boolean, default: false, required: false }
+      - { label: "Wide cover (3:1, only if wide)", name: cover_wide, widget: image, required: false }
+      - { label: "My role", name: role, widget: string }
+      - { label: "Tools", name: tools, widget: string }
+      - { label: "Deliverables", name: deliverables, widget: string }
+      - { label: "Live link", name: live_url, widget: string, required: false, hint: "https://..." }
+      - { label: "Where (if no link)", name: where, widget: string, required: false }
+      - { label: "Hero background colour", name: brand_bg, widget: color, default: "#1C1B1A" }
+      - { label: "Hero text colour", name: brand_fg, widget: color, default: "#FFFFFF" }
+      - { label: "Accent colour", name: accent, widget: color, default: "#C9A39A" }
+      - { label: "Typeface", name: typeface, widget: string, required: false }
+      - { label: "01 — The challenge", name: challenge, widget: text, required: false }
+      - { label: "02 — What I did", name: what_i_did, widget: text, required: false }
+      - { label: "03 — The result", name: result, widget: text, required: false }
+      - { label: "Brand look (one sentence)", name: look, widget: string, required: false }
+      - label: "Brand colours"
+        name: colors
+        widget: list
+        required: false
+        summary: "{{fields.name}} {{fields.hex}}"
+        fields:
+          - { label: "Name", name: name, widget: string }
+          - { label: "Colour", name: hex, widget: color }
+          - { label: "Used for", name: use, widget: string }
+      - label: "Gallery (designs, photos, screenshots)"
+        name: gallery
+        widget: list
+        required: false
+        summary: "{{fields.kind}} — {{fields.alt}}"
+        fields:
+          - { label: "Image", name: image, widget: image }
+          - { label: "Description (alt text)", name: alt, widget: string }
+          - label: "Kind"
+            name: kind
+            widget: select
+            default: image
+            options:
+              - { label: "Design / photo", value: image }
+              - { label: "Website on desktop", value: desktop }
+              - { label: "Website on mobile", value: mobile }
+      - label: "Reels & videos"
+        name: videos
+        widget: list
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - { label: "Title", name: title, widget: string }
+          - { label: "YouTube / Facebook / Instagram link", name: url, widget: string, required: false }
+          - { label: "Or upload a video file (MP4, small)", name: file, widget: file, required: false }
+          - { label: "Poster image (for uploaded videos)", name: poster, widget: image, required: false }
+          - { label: "Landscape (16:9)", name: landscape, widget: boolean, default: false, required: false }
+      - { label: "AR — Project type", name: type_ar, widget: string, required: false }
+      - { label: "AR — Tagline", name: tagline_ar, widget: string, required: false }
+      - { label: "AR — Intro sentence", name: description_ar, widget: text, required: false }
+      - { label: "AR — My role", name: role_ar, widget: string, required: false }
+      - { label: "AR — Deliverables", name: deliverables_ar, widget: string, required: false }
+      - { label: "AR — Where", name: where_ar, widget: string, required: false }
+      - { label: "AR — The challenge", name: challenge_ar, widget: text, required: false }
+      - { label: "AR — What I did", name: what_i_did_ar, widget: text, required: false }
+      - { label: "AR — The result", name: result_ar, widget: text, required: false }
+      - { label: "AR — Brand look", name: look_ar, widget: string, required: false }
+      - { label: "Extra text (optional)", name: body, widget: markdown, required: false }
+      - { label: "Hide (draft)", name: draft, widget: boolean, default: false, required: false }
+
+  - name: settings
+    label: "Site settings"
+    files:
+      - label: "Profile, contact & links"
+        name: site
+        file: "src/_data/site.json"
+        fields:
+          - { label: "Website address", name: url, widget: string, hint: "Change this when you get your own domain" }
+          - { label: "Name", name: name, widget: string }
+          - { label: "Name (Arabic)", name: nameAr, widget: string }
+          - { label: "Job title", name: jobTitle, widget: string }
+          - { label: "Job title (Arabic)", name: jobTitleAr, widget: string }
+          - { label: "Tagline", name: tagline, widget: string }
+          - { label: "Description for Google & AI", name: description, widget: text }
+          - { label: "Description (Arabic)", name: descriptionAr, widget: text }
+          - { label: "City", name: city, widget: string }
+          - { label: "Country code", name: country, widget: string }
+          - { label: "Email", name: email, widget: string }
+          - { label: "WhatsApp number (with country code, no +)", name: whatsapp, widget: string }
+          - { label: "Availability", name: availability, widget: string }
+          - { label: "Availability (Arabic)", name: availabilityAr, widget: string }
+          - { label: "CV (PDF)", name: cv, widget: file }
+          - { label: "Employer", name: employer, widget: string }
+          - { label: "Employer website", name: employerUrl, widget: string }
+          - label: "Social links"
+            name: social
+            widget: object
+            fields:
+              - { label: "LinkedIn", name: linkedin, widget: string, required: false }
+              - { label: "Behance", name: behance, widget: string, required: false }
+              - { label: "Instagram", name: instagram, widget: string, required: false }
+              - { label: "Facebook", name: facebook, widget: string, required: false }
+          - { label: "Skills", name: skills, widget: list }
+          - label: "Education"
+            name: education
+            widget: list
+            fields:
+              - { label: "Degree", name: name, widget: string }
+              - { label: "Place", name: org, widget: string, required: false }
+              - { label: "Year", name: year, widget: string }
+          - label: "Experience"
+            name: experience
+            widget: list
+            fields:
+              - { label: "Role", name: role, widget: string }
+              - { label: "Company", name: org, widget: string }
+              - { label: "Years", name: years, widget: string }
+          - { label: "Languages", name: languages, widget: list }
+          - { label: "Google Search Console code", name: googleVerification, widget: string, required: false }
+          - { label: "Bing Webmaster code", name: bingVerification, widget: string, required: false }

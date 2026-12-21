@@ -1,0 +1,113 @@
+{#- Shared project page. Needs: P (project data), isAr, nextItem, nextUrl -#}
+{%- macro tr(k) -%}{{ (P[k + "_ar"] or P[k]) if isAr else P[k] }}{%- endmacro -%}
+{%- set L = {
+  back: "→ كل الأعمال" if isAr else "← All work",
+  role: "دوري" if isAr else "My role",
+  tools: "الأدوات" if isAr else "Tools",
+  deliver: "المخرجات" if isAr else "Deliverables",
+  live: "الموقع" if isAr else "Live",
+  where: "المكان" if isAr else "Where",
+  year: "السنة" if isAr else "Year",
+  ch: "التحدي" if isAr else "The challenge",
+  did: "ما قمت به" if isAr else "What I did",
+  res: "النتيجة" if isAr else "The result",
+  brandEy: "دليل الهوية" if isAr else "Brand guidelines",
+  brandH: "الهوية <em>في لمحة</em>" if isAr else "The brand at a <em>glance</em>",
+  type: "الخط" if isAr else "Typeface",
+  gal: "التصميمات <em>والشاشات</em>" if isAr else "Designs &amp; <em>screens</em>",
+  soon: "تصميمات وصور هذا المشروع قريبًا." if isAr else "Designs and photos for this project are coming soon.",
+  vids: "الريلز <em>والفيديوهات</em>" if isAr else "Reels &amp; <em>videos</em>",
+  next: "المشروع التالي" if isAr else "Next project",
+  home: "/ar/#work" if isAr else "/#work"
+} -%}
+{%- set desk = P.gallery | byKind("desktop") -%}{%- set mob = P.gallery | byKind("mobile") -%}{%- set rest = P.gallery | byKind("image") -%}
+<article>
+  <header class="p-hero" style="--bg: {{ P.brand_bg }}; --fg: {{ P.brand_fg }}; --accent: {{ P.accent }};">
+    <div class="wrap">
+      <div>
+        <a class="back" href="{{ L.home }}">{{ L.back }}</a>
+        <p class="kicker">{{ tr("type") }} · {{ P.year }}</p>
+        <h1>{{ tr("title") }}</h1>
+        <p class="tagline">{{ tr("tagline") }}</p>
+      </div>
+      <div class="cover">{% image P.cover, P.cover_alt, "(max-width: 900px) 100vw, 560px", "", true, [600, 1000] %}</div>
+    </div>
+  </header>
+
+  <section class="wrap" style="padding-top: 72px; padding-bottom: 80px;">
+    <p class="lede">{{ tr("description") }}</p>
+    <div class="facts">
+      <div><h3>{{ L.role }}</h3><p>{{ tr("role") }}</p></div>
+      <div><h3>{{ L.tools }}</h3><p dir="ltr">{{ P.tools }}</p></div>
+      <div><h3>{{ L.deliver }}</h3><p>{{ tr("deliverables") }}</p></div>
+      <div><h3>{{ L.live if P.live_url else (L.where if P.where else L.year) }}</h3>
+        <p>{% if P.live_url %}<a href="{{ P.live_url }}" target="_blank" rel="noopener" dir="ltr">{{ P.live_url | replace("https://", "") | replace("/ar/", "") }} ↗</a>{% elif P.where %}{{ tr("where") }}{% else %}{{ P.year }}{% endif %}</p></div>
+    </div>
+    <div class="story">
+      {%- if P.challenge %}<article class="rv"><div class="num">01</div><h3>{{ L.ch }}</h3><p>{{ tr("challenge") }}</p></article>{% endif %}
+      {%- if P.what_i_did %}<article class="rv"><div class="num">02</div><h3>{{ L.did }}</h3><p>{{ tr("what_i_did") }}</p></article>{% endif %}
+      {%- if (P.result_ar if isAr else P.result) %}<article class="rv"><div class="num">03</div><h3>{{ L.res }}</h3><p>{{ tr("result") }}</p></article>{% endif %}
+    </div>
+    {%- if not isAr and content and (content | plain) %}
+    <div class="lead" style="margin-top: 40px; max-width: 800px;">{{ content | safe }}</div>
+    {%- endif %}
+  </section>
+
+  {%- if P.colors and P.colors.length %}
+  <section class="brand-sec" aria-labelledby="brand-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">{{ L.brandEy }}</p><h2 id="brand-title" class="h2">{{ L.brandH | safe }}</h2></div>
+        <p class="lead">{{ tr("look") }}</p>
+      </div>
+      <div class="swatches">
+        {%- for c in P.colors %}
+        <div class="sw"><i style="background: {{ c.hex }}"></i><div><b dir="ltr">{{ c.name }}</b><span dir="ltr">{{ c.hex }} · {{ c.use }}</span></div></div>
+        {%- endfor %}
+      </div>
+      {%- if P.typeface %}<p class="lead" style="margin-top: 24px;">{{ L.type }}: <strong dir="ltr">{{ P.typeface }}</strong></p>{% endif %}
+    </div>
+  </section>
+  {%- endif %}
+
+  <section class="gallery wrap" aria-labelledby="gal-title">
+    <h2 id="gal-title" class="h2">{{ L.gal | safe }}</h2>
+    {%- if desk.length or mob.length %}
+    <div class="shots">
+      {%- for g in desk %}<figure>{% image g.image, g.alt, "(max-width: 900px) 100vw, 880px", "", false, [700, 1400] %}<figcaption>{{ g.alt }}</figcaption></figure>{% endfor %}
+      {%- for g in mob %}<figure class="mobile">{% image g.image, g.alt, "320px", "", false, [320, 500] %}<figcaption>{{ g.alt }}</figcaption></figure>{% endfor %}
+    </div>
+    {%- endif %}
+    {%- if rest.length %}
+    <div class="imgs">
+      {%- for g in rest %}<figure>{% image g.image, g.alt, "(max-width: 700px) 100vw, 300px", "", false, [400, 800] %}</figure>{% endfor %}
+    </div>
+    {%- endif %}
+    {%- if not P.gallery or not P.gallery.length %}<p class="empty">{{ L.soon }}</p>{% endif %}
+
+    {%- if P.videos and P.videos.length %}
+    <h2 class="h2" style="margin-top: 80px;">{{ L.vids | safe }}</h2>
+    <div class="vids">
+      {%- for v in P.videos %}
+      {%- set yt = v.url | youtubeId %}
+      <figure class="vid{{ ' landscape' if v.landscape }}">
+        {%- if yt %}
+        <iframe src="https://www.youtube-nocookie.com/embed/{{ yt }}" title="{{ v.title }}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        {%- elif v.file %}
+        <video src="{{ v.file }}" controls playsinline preload="none"{% if v.poster %} poster="{{ v.poster }}"{% endif %}></video>
+        {%- elif v.url %}
+        <a class="ext" href="{{ v.url }}" target="_blank" rel="noopener">▶ {{ "شاهد على" if isAr else "Watch on" }} {{ "Facebook" if "facebook" in v.url else ("Instagram" if "instagram" in v.url else "the web") }}</a>
+        {%- endif %}
+        <figcaption>{{ v.title }}</figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </section>
+
+  {%- if nextItem and nextItem.data.title != P.title %}
+  <a class="next" href="{{ nextUrl }}">
+    <div class="wrap"><div><small>{{ L.next }}</small><b>{{ (nextItem.data.title_ar or nextItem.data.title) if isAr else nextItem.data.title }}</b></div><span class="arrow" aria-hidden="true">{{ "←" if isAr else "→" }}</span></div>
+  </a>
+  {%- endif %}
+</article>

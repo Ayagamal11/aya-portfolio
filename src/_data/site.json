@@ -1,0 +1,88 @@
+{
+  "url": "https://ayagamal.netlify.app",
+  "name": "Aya Gamal",
+  "nameAr": "آية جمال",
+  "jobTitle": "Multimedia Designer",
+  "jobTitleAr": "مصممة ملتيميديا",
+  "tagline": "Multimedia designer in Cairo — websites, social media, video and AI visuals",
+  "description": "Aya Gamal is a multimedia designer in Cairo, Egypt. She designs and builds WordPress websites, creates social media content and short videos, and makes on-brand AI visuals. Open to full-time roles in Egypt and the Gulf, remote work and freelance projects.",
+  "descriptionAr": "آية جمال مصممة ملتيميديا من القاهرة: تصمّم وتنفّذ مواقع WordPress، وتصنع محتوى السوشيال ميديا والفيديوهات القصيرة وصور الذكاء الاصطناعي. متاحة لوظائف بدوام كامل في مصر والخليج، وللعمل عن بُعد والفريلانس.",
+  "city": "Cairo",
+  "country": "EG",
+  "email": "ayagamalabd5@gmail.com",
+  "whatsapp": "201002212369",
+  "availability": "Open to full-time roles (Cairo, Gulf or remote) and freelance projects",
+  "availabilityAr": "متاحة لوظائف بدوام كامل (القاهرة أو الخليج أو عن بُعد) ولمشاريع الفريلانس",
+  "cv": "/assets/Aya-Gamal-CV.pdf",
+  "employer": "Schaduf",
+  "employerUrl": "https://schaduf.com",
+  "social": {
+    "linkedin": "https://eg.linkedin.com/in/aya-gamal-8a0a78294",
+    "behance": "",
+    "instagram": "",
+    "facebook": ""
+  },
+  "skills": [
+    "Web design",
+    "WordPress",
+    "Elementor",
+    "UI/UX design",
+    "Social media management",
+    "Content creation",
+    "Video editing",
+    "Video shooting",
+    "AI image generation",
+    "AI video",
+    "Brand visuals",
+    "Arabic and English websites",
+    "Photoshop",
+    "Canva",
+    "CapCut",
+    "Premiere Pro"
+  ],
+  "education": [
+    {
+      "name": "Master's degree in Artificial Intelligence",
+      "org": "Faculty of Graduate Studies for Statistical Research, Cairo University",
+      "year": "2024 – present"
+    },
+    {
+      "name": "Postgraduate Diploma, Computer Science (Very Good)",
+      "org": "Faculty of Graduate Studies for Statistical Research, Cairo University",
+      "year": "2021 – 2023"
+    },
+    {
+      "name": "B.A. Educational Technology (Excellent with Honors)",
+      "org": "Faculty of Specific Education",
+      "year": "2021"
+    }
+  ],
+  "googleVerification": "",
+  "bingVerification": "",
+  "experience": [
+    {
+      "role": "Multimedia Designer",
+      "org": "Schaduf",
+      "years": "Jul 2024 – now"
+    },
+    {
+      "role": "Social Media Manager (freelance)",
+      "org": "T&J Nursery · Discovery Univ",
+      "years": "2026"
+    },
+    {
+      "role": "ICT Teacher",
+      "org": "Al-Sahaba Islamic School",
+      "years": "2023 – 2025"
+    },
+    {
+      "role": "Social Media Marketer",
+      "org": "Al-Sahem",
+      "years": "2021 – 2022"
+    }
+  ],
+  "languages": [
+    "Arabic (native)",
+    "English"
+  ]
+}

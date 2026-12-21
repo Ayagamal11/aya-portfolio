@@ -1,0 +1,11 @@
+---
+layout: base.njk
+pageType: project
+headerClass: header-dark
+ogType: article
+---
+{%- set P = collections.projects | byUrl(page.url) -%}
+{%- set isAr = false -%}
+{%- set nextItem = collections.projects | nextOf(page.url) -%}
+{%- set nextUrl = nextItem.url -%}
+{%- include "project-body.njk" -%}

@@ -1,0 +1,16 @@
+{
+  "en": [
+    { "q": "Who is Aya Gamal?", "a": "Aya Gamal is a multimedia designer based in Cairo, Egypt. She designs and builds WordPress websites, creates social media content and short videos, and makes on-brand AI images and videos. Since July 2024 she has been the multimedia designer at Schaduf, a landscape and green-building group." },
+    { "q": "What services does Aya Gamal offer?", "a": "Website design and build in WordPress and Elementor (Arabic and English), AI visuals and AI video, video shooting and editing for reels and campaigns, and social media management with content writing." },
+    { "q": "Which websites has Aya Gamal designed?", "a": "She designed and built schaduf.com and gs.schaduf.com from design to launch, updated the full sf.schaduf.com website, and created the Arabic version of schaduf-landscape.com." },
+    { "q": "Is Aya Gamal available for hire?", "a": "Yes. She is open to full-time multimedia designer roles in Cairo or the Gulf (on-site or remote) and to freelance website and social media projects. Contact her at ayagamalabd5@gmail.com or on WhatsApp." },
+    { "q": "Does Aya Gamal work in Arabic and English?", "a": "Yes. She builds bilingual websites, including right-to-left Arabic layouts, and writes social media content in Arabic and English." },
+    { "q": "Which tools does Aya Gamal use?", "a": "WordPress, Elementor, Adobe Photoshop, Canva, CapCut, Adobe Premiere and AI image and video tools." }
+  ],
+  "ar": [
+    { "q": "من هي آية جمال؟", "a": "آية جمال مصممة ملتيميديا من القاهرة. تصمّم وتنفّذ مواقع WordPress، وتصنع محتوى السوشيال ميديا والفيديوهات القصيرة، وصورًا وفيديوهات بالذكاء الاصطناعي متناسقة مع هوية البراند. تعمل منذ يوليو 2024 مصممة ملتيميديا في شادوف، مجموعة متخصصة في اللاندسكيب والمباني الخضراء." },
+    { "q": "ما الخدمات التي تقدمها آية جمال؟", "a": "تصميم وتنفيذ مواقع WordPress وElementor بالعربية والإنجليزية، وصور وفيديوهات بالذكاء الاصطناعي، وتصوير ومونتاج الريلز والحملات، وإدارة السوشيال ميديا وكتابة المحتوى." },
+    { "q": "ما المواقع التي صمّمتها آية جمال؟", "a": "صمّمت ونفّذت schaduf.com وgs.schaduf.com بالكامل من التصميم حتى الإطلاق، وحدّثت موقع sf.schaduf.com بالكامل، وأنشأت النسخة العربية من schaduf-landscape.com." },
+    { "q": "هل آية جمال متاحة للعمل؟", "a": "نعم، متاحة لوظائف مصممة ملتيميديا بدوام كامل في القاهرة أو الخليج (من المكتب أو عن بُعد)، ولمشاريع فريلانس للمواقع والسوشيال ميديا. للتواصل: ayagamalabd5@gmail.com أو واتساب." }
+  ]
+}

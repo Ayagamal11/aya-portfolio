@@ -1,0 +1,37 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>{{ site.url }}/</loc>
+    <lastmod>{{ build.date }}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="{{ site.url }}/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}/"/>
+    <image:image><image:loc>{{ site.url }}/assets/og/aya-gamal-portrait.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>{{ site.url }}/ar/</loc>
+    <lastmod>{{ build.date }}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="{{ site.url }}/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}/"/>
+  </url>
+  {%- for p in collections.projects %}
+  <url>
+    <loc>{{ site.url }}{{ p.url }}</loc>
+    <lastmod>{{ build.date }}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}{{ p.url }}"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="{{ site.url }}/ar/work/{{ p.page.fileSlug }}/"/>
+    <image:image><image:loc>{% imageUrl p.data.cover, site.url %}</image:loc></image:image>
+  </url>
+  <url>
+    <loc>{{ site.url }}/ar/work/{{ p.page.fileSlug }}/</loc>
+    <lastmod>{{ build.date }}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}{{ p.url }}"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="{{ site.url }}/ar/work/{{ p.page.fileSlug }}/"/>
+  </url>
+  {%- endfor %}
+</urlset>
